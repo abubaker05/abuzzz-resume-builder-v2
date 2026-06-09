@@ -150,6 +150,7 @@ export default function Navbar({ currentPage, navigate }) {
     if (page === 'features') {
 
       if (currentPage !== 'landing') {
+
         navigate('landing')
 
         setTimeout(() => {
@@ -221,7 +222,7 @@ export default function Navbar({ currentPage, navigate }) {
 
           {/* Login */}
           <button
-            onClick={() => alert('Login Coming Soon 😎🔥')}
+            onClick={() => handleNavClick('auth')}
             className="btn-ghost text-sm py-1.5 px-3"
           >
             Log in
@@ -285,10 +286,7 @@ export default function Navbar({ currentPage, navigate }) {
 
             <button
               className="btn-ghost w-full justify-center"
-              onClick={() => {
-                alert('Login Coming Soon 😎🔥')
-                setMobileOpen(false)
-              }}
+              onClick={() => handleNavClick('auth')}
             >
               Log in
             </button>

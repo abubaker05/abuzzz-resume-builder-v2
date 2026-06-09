@@ -106,40 +106,102 @@
  *   • All pages       (Landing, Builder, Templates)
  */
 
+// import { useState } from 'react'
+
+// import { ToastProvider }  from './components/ui/Toast.jsx'
+// import Navbar             from './components/layout/Navbar.jsx'
+// import Landing            from './pages/Landing.jsx'
+// import Builder            from './pages/Builder.jsx'
+// import Templates          from './pages/Templates.jsx'
+
+// // ── Page registry ──────────────────────────────────────────────────────────
+// const PAGES = {
+//   landing:   Landing,
+//   builder:   Builder,
+//   templates: Templates,
+// }
+
+// export default function App() {
+//   const [currentPage, setCurrentPage] = useState('landing')
+
+//   const navigate = (page) => {
+//     if (!PAGES[page]) return
+//     setCurrentPage(page)
+//     window.scrollTo({ top: 0, behavior: 'smooth' })
+//   }
+
+//   const PageComponent = PAGES[currentPage] ?? Landing
+
+//   return (
+//     <ToastProvider>
+//       <div className="min-h-screen bg-surface-950 font-sans antialiased">
+//         <Navbar currentPage={currentPage} navigate={navigate} />
+//         <main>
+//           <PageComponent navigate={navigate} />
+//         </main>
+//       </div>
+//     </ToastProvider>
+//   )
+// }
+
+
 import { useState } from 'react'
 
-import { ToastProvider }  from './components/ui/Toast.jsx'
-import Navbar             from './components/layout/Navbar.jsx'
-import Landing            from './pages/Landing.jsx'
-import Builder            from './pages/Builder.jsx'
-import Templates          from './pages/Templates.jsx'
+import { ToastProvider } from './components/ui/Toast.jsx'
+
+import Navbar from './components/layout/Navbar.jsx'
+
+import Landing from './pages/Landing.jsx'
+import Builder from './pages/Builder.jsx'
+import Templates from './pages/Templates.jsx'
+import Auth from './pages/Auth.jsx'
 
 // ── Page registry ──────────────────────────────────────────────────────────
 const PAGES = {
-  landing:   Landing,
-  builder:   Builder,
+  landing: Landing,
+  builder: Builder,
   templates: Templates,
+  auth: Auth,
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('landing')
+
+  // START WEBSITE WITH LOGIN PAGE
+  const [currentPage, setCurrentPage] = useState('auth')
 
   const navigate = (page) => {
+
     if (!PAGES[page]) return
+
     setCurrentPage(page)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
   }
 
-  const PageComponent = PAGES[currentPage] ?? Landing
+  const PageComponent = PAGES[currentPage] ?? Auth
 
   return (
+
     <ToastProvider>
-      <div className="min-h-screen bg-surface-950 font-sans antialiased">
-        <Navbar currentPage={currentPage} navigate={navigate} />
+
+      <div className="min-h-screen bg-[#0a0a0f] font-sans antialiased">
+
+        {/* NAVBAR */}
+        <Navbar
+          currentPage={currentPage}
+          navigate={navigate}
+        />
+
+        {/* PAGE CONTENT */}
         <main>
           <PageComponent navigate={navigate} />
         </main>
+
       </div>
+
     </ToastProvider>
   )
 }
